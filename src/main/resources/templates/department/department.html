@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<section layout:fragment="content" style="padding: 15px">
+    <div class="row">
+        <b style="font-size: 30px">Danh sách phòng ban</b>
+    </div>
+    <div class="row" style="margin-top: 15px">
+        <button class="btn btn-primary" id="btnNewDepartment" style="margin-bottom: 5px">Thêm mới</button>
+        <table class="table table-bordered table-hover" style="background-color: #fff">
+            <thead>
+            <th>STT</th>
+            <th>Tên phòng ban</th>
+            <th>Mã phòng ban</th>
+            <th>Mô tả</th>
+            <th>Thao tác</th>
+            </thead>
+            <tbody>
+            <tr th:each="d,i: ${departmentList}">
+                <td th:text="${i.index+1}"></td>
+                <td th:text="${d.departmentName}"></td>
+                <td th:text="${d.departmentCode}"></td>
+                <td th:text="${d.departmentDesc}"></td>
+                <td>
+                    <button class="btn btn-info" th:value="${d.idDepartment}">Chi tiết</button>
+                    <button class="btn btn-primary" th:value="${d.idDepartment}">Sửa</button>
+                    <button class="btn btn-danger" th:value="${d.idDepartment}">Xóa</button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:replace="department/modal-add-new-dep"></div>
+
+    <script th:inline="javascript">
+        $(document).ready(function () {
+            $("#btnNewDepartment").click(function () {
+                $("#modalAddNewDepartment").modal("show");
+            })
+        })
+    </script>
+</section>
+</body>
+</html>
