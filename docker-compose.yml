@@ -5,6 +5,6 @@ services:
     build: . #tim file co ten Dockerfile => docker build -t my_app
     container_name: my_app_container # chi ra ten container: my_app_container comment
     ports:
-      - "8080:8084"
+      - "8085:8083"
     environment:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-test}

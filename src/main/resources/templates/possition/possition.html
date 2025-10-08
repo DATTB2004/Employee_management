@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Quản lý chức vụ</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">Danh sách chức vụ</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="container-fluid">
+            <button class="btn btn-primary mb-3" id="btnNewPossition">Thêm mới</button>
+
+            <table class="table table-bordered table-hover">
+                <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Tên chức vụ</th>
+                    <th>Mã chức vụ</th>
+                    <th>Phòng ban</th>
+                    <th>Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p, i : ${possitionList}">
+                    <td th:text="${i.index + 1}">1</td>
+                    <td th:text="${p.possitionName}">Tên chức vụ</td>
+                    <td th:text="${p.possitionCode}">Mã chức vụ</td>
+                    <td>
+                        <button class="btn btn-info" th:value="${p.idPossition}">Chi tiết</button>
+                        <button class="btn btn-warning" th:value="${p.idPossition}">Sửa</button>
+                        <button class="btn btn-danger" th:value="${p.idPossition}">Xóa</button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal (nếu có) -->
+    <div th:replace="possition/modal-add-new-pos :: modalAddNewPossition"></div>
+
+    <script th:inline="javascript">
+        $(document).ready(function () {
+            $('#btnNewPossition').click(function () {
+                $('#modalAddNewPossition').modal('show');
+            });
+        });
+    </script>
+</section>
+</body>
+</html>
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org"-->
+<!--      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"-->
+<!--      layout:decorate="~{layout}">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Quản lý chức vụ</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--<section layout:fragment="content" style="padding: 15px">-->
+<!--    <div class="row">-->
+<!--        <b style="font-size: 30px">Danh sách chức vụ</b>-->
+<!--    </div>-->
+
+<!--    <div class="row" style="margin-top: 15px">-->
+<!--        <button class="btn btn-primary" id="btnNewPossition" style="margin-bottom: 5px">Thêm mới</button>-->
+
+<!--        <table class="table table-bordered table-hover" style="background-color: #fff">-->
+<!--            <thead>-->
+<!--            <tr>-->
+<!--                <th>STT</th>-->
+<!--                <th>Tên chức vụ</th>-->
+<!--                <th>Mã chức vụ</th>-->
+<!--                <th>Phòng ban</th>-->
+<!--                <th>Thao tác</th>-->
+<!--            </tr>-->
+<!--            </thead>-->
+<!--            <tbody>-->
+<!--            <tr th:each="p, i : ${possitionList}">-->
+<!--                <td th:text="${i.index + 1}"></td>-->
+<!--                <td th:text="${p.possitionName}"></td>-->
+<!--                <td th:text="${p.possitionCode}"></td>-->
+<!--                <td th:text="${p.department.departmentName}"></td>-->
+<!--                <td><button class="btn btn-info" th:value="${p.idPossition}">Chi tiết</button>-->
+<!--                    <button class="btn btn-primary" th:value="${p.idPossition}">Sửa</button>-->
+<!--                    <button class="btn btn-danger" th:value="${p.idPossition}">Xóa</button>-->
+<!--                </td>-->
+<!--            </tr>-->
+<!--            </tbody>-->
+<!--        </table>-->
+<!--    </div>-->
+
+<!--    <div th:replace="possition/modal-add-new-pos"></div>-->
+
+<!--    <script th:inline="javascript">-->
+<!--        $(document).ready(function () {-->
+<!--            $("#btnNewPossition").click(function () {-->
+<!--                $("#modalAddNewPossition").modal("show");-->
+<!--            });-->
+<!--        });-->
+<!--    </script>-->
+<!--</section>-->
+<!--</body>-->
+<!--</html>-->
